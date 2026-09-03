@@ -1,0 +1,84 @@
+2026-09-02 00:26:16 == arm (s2idle): set 50
+fan table committed: flat 50% (0C..110C)
+2026-09-02 00:26:21    t+5s fan1=110
+2026-09-02 00:26:26    t+10s fan1=2241
+2026-09-02 00:26:26    armed at fan1=0 pkg=48000 rs=active
+2026-09-02 00:26:26    mem_sleep was [deep]; switching to s2idle and suspending — wake the machine with the keyboard
+2026-09-02 00:26:49 == resumed from s2idle (mem_sleep now [s2idle] deep)
+2026-09-02 00:26:49 == check (s2idle): first read
+2026-09-02 00:26:49    FIRST READ fan1=6196 rs=active uptime=21370.65s
+2026-09-02 00:26:54    t+5s fan1=2156
+2026-09-02 00:26:59    t+10s fan1=2050
+2026-09-02 00:27:04    t+15s fan1=2157
+2026-09-02 00:27:09    t+20s fan1=2073
+2026-09-02 00:27:14    t+25s fan1=2110
+2026-09-02 00:27:19    t+30s fan1=2133
+2026-09-02 00:27:24    t+35s fan1=2025
+2026-09-02 00:27:29    t+40s fan1=2109
+2026-09-02 00:27:34    t+45s fan1=2074
+2026-09-02 00:27:39    t+50s fan1=2121
+2026-09-02 00:27:44    t+55s fan1=2121
+2026-09-02 00:27:49    t+60s fan1=2085
+2026-09-02 00:27:49    ~2100 at once => kept & spinning | 0 then ramp => kept, fan parked | 0 stays => table lost
+2026-09-02 00:27:49    mem_sleep restored to s2idle [deep]
+user table cleared, firmware stock curve active
+2026-09-02 00:27:49    stock curve restored
+2026-09-02 00:29:30 == arm (reboot): set 50
+fan table committed: flat 50% (0C..110C)
+2026-09-02 00:29:35    t+5s fan1=388
+2026-09-02 00:29:40    t+10s fan1=2277
+2026-09-02 00:29:40    armed at fan1=0 pkg=42000 rs=active
+2026-09-02 00:29:40    rebooting; run 'experiments/fan-persist-test.sh check reboot' as soon as you are logged in
+2026-09-02 00:31:41 == check (reboot): first read
+2026-09-02 00:31:42    FIRST READ fan1=0 rs=active uptime=103.75s
+2026-09-02 00:31:47    t+5s fan1=0
+2026-09-02 00:31:52    t+10s fan1=0
+2026-09-02 00:31:57    t+15s fan1=0
+2026-09-02 00:32:02    t+20s fan1=0
+2026-09-02 00:32:07    t+25s fan1=0
+2026-09-02 00:32:12    t+30s fan1=0
+2026-09-02 00:32:17    t+35s fan1=0
+2026-09-02 00:32:22    t+40s fan1=0
+2026-09-02 00:32:27    t+45s fan1=0
+2026-09-02 00:32:32    t+50s fan1=0
+2026-09-02 00:32:37    t+55s fan1=0
+2026-09-02 00:32:42    t+60s fan1=0
+2026-09-02 00:32:42    ~2100 at once => kept & spinning | 0 then ramp => kept, fan parked | 0 stays => table lost
+2026-09-02 00:35:11 == arm (unbind): set 50
+fan table committed: flat 50% (0C..110C)
+2026-09-02 00:35:16    t+5s fan1=135
+2026-09-02 00:35:21    t+10s fan1=2265
+2026-09-02 00:35:21    armed at fan1=2265 pkg=48000 rs=active
+2026-09-02 00:35:21    unbinding xe from 0000:09:00.0 for 15 s
+2026-09-02 00:35:40 == check (unbind): first read
+2026-09-02 00:35:41    FIRST READ fan1=2207 rs=active uptime=342.55s
+2026-09-02 00:35:46    t+5s fan1=2060
+2026-09-02 00:35:51    t+10s fan1=2157
+2026-09-02 00:35:56    t+15s fan1=2097
+2026-09-02 00:36:01    t+20s fan1=2122
+2026-09-02 00:36:06    t+25s fan1=2109
+2026-09-02 00:36:11    t+30s fan1=2122
+2026-09-02 00:36:16    t+35s fan1=2073
+2026-09-02 00:36:21    t+40s fan1=2157
+2026-09-02 00:36:26    t+45s fan1=2037
+2026-09-02 00:36:31    t+50s fan1=2157
+2026-09-02 00:36:36    t+55s fan1=2061
+2026-09-02 00:36:41    t+60s fan1=2169
+2026-09-02 00:36:41    ~2100 at once => kept & spinning | 0 then ramp => kept, fan parked | 0 stays => table lost
+user table cleared, firmware stock curve active
+2026-09-02 00:36:41    stock curve restored
+2026-09-02 12:26:57 == check (manual): first read
+2026-09-02 12:26:58    FIRST READ fan1=1493 rs=active uptime=94.00s
+2026-09-02 12:27:03    t+5s fan1=1498
+2026-09-02 12:27:08    t+10s fan1=1390
+2026-09-02 12:27:13    t+15s fan1=1522
+2026-09-02 12:27:18    t+20s fan1=1403
+2026-09-02 12:27:23    t+25s fan1=1474
+2026-09-02 12:27:28    t+30s fan1=1534
+2026-09-02 12:27:33    t+35s fan1=1414
+2026-09-02 12:27:38    t+40s fan1=1390
+2026-09-02 12:27:43    t+45s fan1=1546
+2026-09-02 12:27:48    t+50s fan1=1402
+2026-09-02 12:27:53    t+55s fan1=1438
+2026-09-02 12:27:59    t+60s fan1=1486
+2026-09-02 12:27:59    ~2100 at once => kept & spinning | 0 then ramp => kept, fan parked | 0 stays => table lost

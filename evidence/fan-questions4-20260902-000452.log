@@ -1,0 +1,255 @@
+00:04:52 == fan-questions4 20260902-000452 card=/sys/class/drm/card0 hwmon=/sys/class/drm/card0/device/hwmon/hwmon4
+00:04:52    t+0s fan1=105 pkg=50C vram=56C rs=active
+00:04:52 #### Q15 sensor identity
+00:04:52 -- a: 0:0,100:100,110:100 -> fan % equals the reading (Q7 map: 35 % ~1350, 40 % ~1573, 50 % ~2026)
+00:04:52 -- curve 0:0,100:100,110:100
+  user (+sentinel) (4 points): 0C:0% 100C:100% 110C:100% 111C:100%
+00:04:57    t+5s fan1=1315 pkg=49C vram=56C
+00:05:02    t+10s fan1=1796 pkg=48C vram=56C
+00:05:07    t+15s fan1=2107 pkg=47C vram=54C
+00:05:12    t+20s fan1=1976 pkg=46C vram=54C
+00:05:17    t+25s fan1=1987 pkg=45C vram=52C
+00:05:22    t+30s fan1=1940 pkg=44C vram=52C
+00:05:27    t+35s fan1=1892 pkg=44C vram=52C
+00:05:32    t+40s fan1=1832 pkg=43C vram=50C
+00:05:37    t+45s fan1=1820 pkg=43C vram=50C
+00:05:42    t+50s fan1=1820 pkg=42C vram=50C
+00:05:47    t+55s fan1=1820 pkg=42C vram=48C
+00:05:52    t+60s fan1=1808 pkg=42C vram=48C
+00:05:58    t+65s fan1=1748 pkg=41C vram=48C
+00:06:03    t+70s fan1=1784 pkg=41C vram=48C
+00:06:08    t+75s fan1=1736 pkg=41C vram=48C
+00:06:08    STATS min=1315 mean=1825 max=2107 settled=1796
+00:06:08 -- b: 0:30,40:30,41:100,110:100 -> 30 % if reading < 40 (package), 100 % if >= 41 (VRAM)
+00:06:08 -- curve 0:30,40:30,41:100,110:100
+  user (+sentinel) (5 points): 0C:30% 40C:30% 41C:100% 110C:100% 111C:100%
+00:06:13    t+5s fan1=1985 pkg=41C vram=48C
+00:06:18    t+10s fan1=2730 pkg=40C vram=48C
+00:06:23    t+15s fan1=2945 pkg=40C vram=48C
+00:06:28    t+20s fan1=2754 pkg=39C vram=46C
+00:06:33    t+25s fan1=2562 pkg=39C vram=46C
+00:06:38    t+30s fan1=2347 pkg=39C vram=46C
+00:06:43    t+35s fan1=2143 pkg=39C vram=46C
+00:06:48    t+40s fan1=1892 pkg=39C vram=46C
+00:06:53    t+45s fan1=1629 pkg=39C vram=44C
+00:06:58    t+50s fan1=1413 pkg=39C vram=46C
+00:07:03    t+55s fan1=790 pkg=39C vram=46C
+00:07:08    t+60s fan1=1341 pkg=39C vram=46C
+00:07:13    t+65s fan1=1365 pkg=39C vram=44C
+00:07:18    t+70s fan1=1377 pkg=39C vram=46C
+00:07:23    t+75s fan1=982 pkg=39C vram=46C
+00:07:23    STATS min=790 mean=1883 max=2945 settled=1348
+00:07:23 -- c: 0:30,50:30,51:100,110:100 -> 30 % expected (no sensor at 51+)
+00:07:23 -- curve 0:30,50:30,51:100,110:100
+  user (+sentinel) (5 points): 0C:30% 50C:30% 51C:100% 110C:100% 111C:100%
+00:07:28    t+5s fan1=1148 pkg=39C vram=46C
+00:07:33    t+10s fan1=1353 pkg=39C vram=46C
+00:07:38    t+15s fan1=1377 pkg=39C vram=46C
+00:07:43    t+20s fan1=1078 pkg=39C vram=46C
+00:07:48    t+25s fan1=1365 pkg=39C vram=46C
+00:07:53    t+30s fan1=755 pkg=39C vram=46C
+00:07:58    t+35s fan1=1353 pkg=39C vram=46C
+00:08:03    t+40s fan1=1377 pkg=39C vram=46C
+00:08:08    t+45s fan1=1102 pkg=39C vram=46C
+00:08:13    t+50s fan1=1354 pkg=39C vram=46C
+00:08:18    t+55s fan1=802 pkg=39C vram=46C
+00:08:23    t+60s fan1=1305 pkg=39C vram=46C
+00:08:28    t+65s fan1=1377 pkg=39C vram=46C
+00:08:33    t+70s fan1=1377 pkg=39C vram=46C
+00:08:38    t+75s fan1=1078 pkg=39C vram=46C
+00:08:38    STATS min=755 mean=1213 max=1377 settled=1221
+00:08:38 -- d: 0:30,80:100,110:100 -> interpolation ~60 % at 37 C vs step 30 %
+00:08:38 -- curve 0:30,80:100,110:100
+  user (+sentinel) (4 points): 0C:30% 80C:100% 110C:100% 111C:100%
+00:08:43    t+5s fan1=1566 pkg=39C vram=46C
+00:08:48    t+10s fan1=2418 pkg=39C vram=46C
+00:08:53    t+15s fan1=2981 pkg=38C vram=44C
+00:08:58    t+20s fan1=2850 pkg=38C vram=44C
+00:09:03    t+25s fan1=2658 pkg=38C vram=44C
+00:09:08    t+30s fan1=2455 pkg=38C vram=44C
+00:09:13    t+35s fan1=2251 pkg=38C vram=44C
+00:09:18    t+40s fan1=2227 pkg=38C vram=44C
+00:09:23    t+45s fan1=2598 pkg=37C vram=44C
+00:09:28    t+50s fan1=2491 pkg=37C vram=44C
+00:09:33    t+55s fan1=2467 pkg=37C vram=44C
+00:09:38    t+60s fan1=2526 pkg=37C vram=44C
+00:09:43    t+65s fan1=2550 pkg=37C vram=44C
+00:09:48    t+70s fan1=2478 pkg=37C vram=42C
+00:09:53    t+75s fan1=2466 pkg=37C vram=42C
+00:09:53    STATS min=1566 mean=2465 max=2981 settled=2475
+00:09:53 #### Q15e hysteresis: fan % = reading, under load then cooling (pkg,vram,fan every 3 s)
+00:09:53 -- curve 0:0,100:100,110:100
+  user (+sentinel) (4 points): 0C:0% 100C:100% 110C:100% 111C:100%
+00:10:23 gpuload 240 s started
+device: Intel(R) Arc(TM) A770 Graphics
+loading for 240s...
+00:10:26    load t+3s fan1=1921 pkg=47C vram=44C
+00:10:29    load t+6s fan1=1395 pkg=48C vram=44C
+00:10:32    load t+9s fan1=1694 pkg=49C vram=44C
+00:10:35    load t+12s fan1=2052 pkg=50C vram=46C
+00:10:38    load t+15s fan1=2172 pkg=50C vram=46C
+00:10:41    load t+18s fan1=2132 pkg=51C vram=46C
+00:10:44    load t+21s fan1=2052 pkg=51C vram=46C
+00:10:47    load t+24s fan1=2172 pkg=51C vram=48C
+00:10:50    load t+27s fan1=2171 pkg=51C vram=48C
+00:10:53    load t+30s fan1=2112 pkg=52C vram=48C
+00:10:56    load t+33s fan1=2152 pkg=52C vram=48C
+00:10:59    load t+36s fan1=2192 pkg=52C vram=48C
+00:11:02    load t+39s fan1=2191 pkg=53C vram=48C
+00:11:05    load t+42s fan1=2112 pkg=53C vram=50C
+00:11:08    load t+45s fan1=2311 pkg=53C vram=50C
+00:11:11    load t+48s fan1=2291 pkg=53C vram=50C
+00:11:14    load t+51s fan1=2192 pkg=53C vram=50C
+00:11:17    load t+54s fan1=2092 pkg=54C vram=50C
+00:11:20    load t+57s fan1=2232 pkg=54C vram=50C
+00:11:23    load t+60s fan1=2251 pkg=54C vram=50C
+00:11:26    load t+63s fan1=2212 pkg=54C vram=50C
+00:11:29    load t+66s fan1=2251 pkg=54C vram=50C
+00:11:32    load t+69s fan1=2251 pkg=54C vram=50C
+00:11:35    load t+72s fan1=2211 pkg=54C vram=52C
+00:11:38    load t+75s fan1=2172 pkg=54C vram=52C
+00:11:41    load t+78s fan1=2272 pkg=55C vram=52C
+00:11:44    load t+81s fan1=2271 pkg=55C vram=52C
+00:11:47    load t+84s fan1=2232 pkg=55C vram=52C
+00:11:50    load t+87s fan1=2330 pkg=55C vram=52C
+00:11:53    load t+90s fan1=2232 pkg=55C vram=52C
+00:11:57    load t+93s fan1=2232 pkg=55C vram=52C
+00:12:00    load t+96s fan1=2271 pkg=55C vram=52C
+00:12:03    load t+99s fan1=2192 pkg=55C vram=52C
+00:12:06    load t+102s fan1=2271 pkg=55C vram=52C
+00:12:09    load t+105s fan1=2351 pkg=55C vram=52C
+00:12:12    load t+108s fan1=2271 pkg=55C vram=52C
+00:12:15    load t+111s fan1=2192 pkg=55C vram=52C
+00:12:18    load t+114s fan1=2271 pkg=56C vram=52C
+00:12:21    load t+117s fan1=2291 pkg=56C vram=52C
+00:12:24    load t+120s fan1=2271 pkg=56C vram=52C
+00:12:27    load t+123s fan1=2291 pkg=56C vram=52C
+00:12:30    load t+126s fan1=2291 pkg=56C vram=52C
+00:12:33    load t+129s fan1=2271 pkg=56C vram=52C
+00:12:36    load t+132s fan1=2291 pkg=56C vram=52C
+00:12:39    load t+135s fan1=2271 pkg=56C vram=52C
+00:12:42    load t+138s fan1=2351 pkg=56C vram=52C
+00:12:45    load t+141s fan1=2291 pkg=56C vram=54C
+00:12:48    load t+144s fan1=2212 pkg=56C vram=52C
+00:12:51    load t+147s fan1=2332 pkg=56C vram=54C
+00:12:54    load t+150s fan1=2331 pkg=56C vram=52C
+00:12:57    load t+153s fan1=2232 pkg=56C vram=52C
+00:13:00    load t+156s fan1=2232 pkg=56C vram=54C
+00:13:03    load t+159s fan1=2351 pkg=56C vram=54C
+00:13:06    load t+162s fan1=2271 pkg=56C vram=54C
+00:13:09    load t+165s fan1=2271 pkg=56C vram=54C
+00:13:12    load t+168s fan1=2272 pkg=56C vram=54C
+00:13:15    load t+171s fan1=2351 pkg=56C vram=54C
+00:13:18    load t+174s fan1=2291 pkg=56C vram=54C
+00:13:21    load t+177s fan1=2192 pkg=56C vram=54C
+00:13:24    load t+180s fan1=2331 pkg=56C vram=54C
+00:13:27    load t+183s fan1=2351 pkg=56C vram=54C
+00:13:30    load t+186s fan1=2291 pkg=56C vram=54C
+00:13:33    load t+189s fan1=2291 pkg=57C vram=54C
+00:13:36    load t+192s fan1=2271 pkg=57C vram=54C
+00:13:39    load t+195s fan1=2291 pkg=57C vram=54C
+00:13:42    load t+198s fan1=2291 pkg=57C vram=54C
+00:13:45    load t+201s fan1=2351 pkg=57C vram=54C
+00:13:48    load t+204s fan1=2350 pkg=57C vram=54C
+00:13:51    load t+207s fan1=2311 pkg=57C vram=54C
+00:13:54    load t+210s fan1=2212 pkg=57C vram=54C
+00:13:57    load t+213s fan1=2411 pkg=57C vram=54C
+00:14:00    load t+216s fan1=2431 pkg=57C vram=54C
+00:14:03    load t+219s fan1=2291 pkg=57C vram=54C
+00:14:06    load t+222s fan1=2271 pkg=57C vram=54C
+00:14:09    load t+225s fan1=2352 pkg=57C vram=54C
+00:14:12    load t+228s fan1=2291 pkg=57C vram=54C
+00:14:15    load t+231s fan1=2291 pkg=57C vram=54C
+00:14:18    load t+234s fan1=2331 pkg=57C vram=54C
+00:14:21    load t+237s fan1=2371 pkg=57C vram=54C
+done, 24834 passes
+00:14:24    load t+240s fan1=2350 pkg=49C vram=54C
+00:14:24 gpuload stopped
+00:14:27    cool t+3s fan1=2289 pkg=47C vram=54C
+00:14:30    cool t+6s fan1=2152 pkg=46C vram=54C
+00:14:33    cool t+9s fan1=2032 pkg=46C vram=52C
+00:14:36    cool t+12s fan1=1873 pkg=45C vram=52C
+00:14:39    cool t+15s fan1=1713 pkg=45C vram=52C
+00:14:42    cool t+18s fan1=1674 pkg=45C vram=52C
+00:14:45    cool t+21s fan1=1872 pkg=44C vram=52C
+00:14:48    cool t+24s fan1=1913 pkg=44C vram=52C
+00:14:51    cool t+27s fan1=1912 pkg=44C vram=50C
+00:14:54    cool t+30s fan1=1872 pkg=43C vram=50C
+00:14:57    cool t+33s fan1=1813 pkg=43C vram=50C
+00:15:00    cool t+36s fan1=1833 pkg=43C vram=50C
+00:15:03    cool t+39s fan1=1793 pkg=43C vram=50C
+00:15:06    cool t+42s fan1=1813 pkg=42C vram=50C
+00:15:09    cool t+45s fan1=1813 pkg=42C vram=50C
+00:15:12    cool t+48s fan1=1813 pkg=42C vram=48C
+00:15:15    cool t+51s fan1=1734 pkg=42C vram=48C
+00:15:18    cool t+54s fan1=1733 pkg=42C vram=48C
+00:15:21    cool t+57s fan1=1853 pkg=41C vram=48C
+00:15:24    cool t+60s fan1=1852 pkg=41C vram=48C
+00:15:27    cool t+63s fan1=1714 pkg=41C vram=48C
+00:15:30    cool t+66s fan1=1654 pkg=41C vram=48C
+00:15:33    cool t+69s fan1=1753 pkg=41C vram=48C
+00:15:36    cool t+72s fan1=1753 pkg=41C vram=48C
+00:15:39    cool t+75s fan1=1813 pkg=41C vram=48C
+00:15:42    cool t+78s fan1=1693 pkg=41C vram=48C
+00:15:45    cool t+81s fan1=1693 pkg=40C vram=48C
+00:15:48    cool t+84s fan1=1713 pkg=40C vram=48C
+00:15:51    cool t+87s fan1=1714 pkg=40C vram=48C
+00:15:54    cool t+90s fan1=1713 pkg=40C vram=46C
+00:15:57    cool t+93s fan1=1694 pkg=40C vram=46C
+00:16:01    cool t+96s fan1=1693 pkg=40C vram=46C
+00:16:04    cool t+99s fan1=1793 pkg=40C vram=46C
+00:16:07    cool t+102s fan1=1693 pkg=40C vram=46C
+00:16:10    cool t+105s fan1=1614 pkg=40C vram=46C
+00:16:13    cool t+108s fan1=1674 pkg=40C vram=46C
+00:16:16    cool t+111s fan1=1793 pkg=40C vram=46C
+00:16:19    cool t+114s fan1=1694 pkg=40C vram=46C
+00:16:22    cool t+117s fan1=1614 pkg=40C vram=46C
+00:16:25    cool t+120s fan1=1753 pkg=40C vram=46C
+00:16:28    cool t+123s fan1=1734 pkg=40C vram=46C
+00:16:31    cool t+126s fan1=1634 pkg=39C vram=46C
+00:16:34    cool t+129s fan1=1673 pkg=39C vram=46C
+00:16:37    cool t+132s fan1=1694 pkg=39C vram=46C
+00:16:40    cool t+135s fan1=1633 pkg=39C vram=46C
+00:16:43    cool t+138s fan1=1614 pkg=39C vram=46C
+00:16:46    cool t+141s fan1=1673 pkg=39C vram=46C
+00:16:49    cool t+144s fan1=1674 pkg=39C vram=46C
+00:16:52    cool t+147s fan1=1673 pkg=39C vram=46C
+00:16:55    cool t+150s fan1=1693 pkg=39C vram=46C
+00:16:58    cool t+153s fan1=1614 pkg=39C vram=46C
+00:17:01    cool t+156s fan1=1614 pkg=39C vram=46C
+00:17:04    cool t+159s fan1=1694 pkg=39C vram=46C
+00:17:07    cool t+162s fan1=1653 pkg=39C vram=46C
+00:17:10    cool t+165s fan1=1694 pkg=39C vram=46C
+00:17:13    cool t+168s fan1=1693 pkg=39C vram=46C
+00:17:16    cool t+171s fan1=1634 pkg=39C vram=46C
+00:17:19    cool t+174s fan1=1693 pkg=39C vram=44C
+00:17:22    cool t+177s fan1=1654 pkg=39C vram=44C
+00:17:25    cool t+180s fan1=1614 pkg=39C vram=46C
+00:17:28    cool t+183s fan1=1654 pkg=39C vram=44C
+00:17:31    cool t+186s fan1=1694 pkg=39C vram=44C
+00:17:34    cool t+189s fan1=1673 pkg=39C vram=46C
+00:17:37    cool t+192s fan1=1614 pkg=39C vram=44C
+00:17:40    cool t+195s fan1=1673 pkg=39C vram=44C
+00:17:43    cool t+198s fan1=1673 pkg=39C vram=44C
+00:17:46    cool t+201s fan1=1614 pkg=38C vram=44C
+00:17:49    cool t+204s fan1=1634 pkg=38C vram=44C
+00:17:52    cool t+207s fan1=1693 pkg=38C vram=44C
+00:17:55    cool t+210s fan1=1654 pkg=38C vram=44C
+00:17:58    cool t+213s fan1=1614 pkg=38C vram=44C
+00:18:01    cool t+216s fan1=1594 pkg=38C vram=44C
+00:18:04    cool t+219s fan1=1594 pkg=38C vram=44C
+00:18:07    cool t+222s fan1=1614 pkg=38C vram=44C
+00:18:10    cool t+225s fan1=1674 pkg=38C vram=44C
+00:18:13    cool t+228s fan1=1694 pkg=38C vram=44C
+00:18:16    cool t+231s fan1=1554 pkg=38C vram=44C
+00:18:19    cool t+234s fan1=1494 pkg=38C vram=44C
+00:18:22    cool t+237s fan1=1674 pkg=38C vram=44C
+00:18:25    cool t+240s fan1=1693 pkg=38C vram=44C
+user table cleared, firmware stock curve active
+00:18:35    t+10s fan1=1115 pkg=38C vram=44C rs=active
+00:18:45    t+20s fan1=0 pkg=39C vram=44C rs=active
+00:18:55    t+30s fan1=0 pkg=40C vram=46C rs=active
+00:18:55 ALL DONE
+00:18:55 display power on
+user table cleared, firmware stock curve active
+00:18:55 cleanup: stock curve restored

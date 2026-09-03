@@ -1,0 +1,54 @@
+== baseline
+   t+2s fan1=0 fan2=0 pkg=51000 vram=56000
+   t+4s fan1=746 fan2=0 pkg=51000 vram=56000
+   t+6s fan1=1134 fan2=0 pkg=50000 vram=56000
+   t+8s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+10s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+12s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+14s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+16s fan1=0 fan2=0 pkg=50000 vram=56000
+mbox 0x00017d: status 0 (ok) data0=0x00000000 data1=0x00000000
+mbox 0x00027d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== table: (30C,100%) (100C,100%)
+   t+2s fan1=269 fan2=0 pkg=50000 vram=56000
+   t+4s fan1=1194 fan2=0 pkg=50000 vram=56000
+   t+6s fan1=1762 fan2=0 pkg=50000 vram=56000
+   t+8s fan1=1971 fan2=0 pkg=49000 vram=56000
+   t+10s fan1=2598 fan2=0 pkg=49000 vram=56000
+   t+12s fan1=2926 fan2=0 pkg=48000 vram=56000
+   t+14s fan1=3224 fan2=0 pkg=47000 vram=54000
+   t+16s fan1=3433 fan2=0 pkg=46000 vram=54000
+mbox 0x00017d: status 0 (ok) data0=0x00000000 data1=0x00000000
+mbox 0x00027d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== table: (30C,40%) (100C,100%)
+   t+2s fan1=3639 fan2=0 pkg=46000 vram=54000
+   t+4s fan1=3640 fan2=0 pkg=45000 vram=54000
+   t+6s fan1=3640 fan2=0 pkg=45000 vram=54000
+   t+8s fan1=3642 fan2=0 pkg=44000 vram=52000
+   t+10s fan1=3403 fan2=0 pkg=44000 vram=52000
+   t+12s fan1=3372 fan2=0 pkg=43000 vram=52000
+   t+14s fan1=3284 fan2=0 pkg=43000 vram=52000
+   t+16s fan1=3254 fan2=0 pkg=43000 vram=50000
+mbox 0x00017d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== count 0 (revert attempt)
+   t+2s fan1=3162 fan2=0 pkg=42000 vram=50000
+   t+4s fan1=3105 fan2=0 pkg=42000 vram=50000
+   t+6s fan1=3045 fan2=0 pkg=42000 vram=50000
+   t+8s fan1=2984 fan2=0 pkg=41000 vram=50000
+   t+10s fan1=2896 fan2=0 pkg=41000 vram=48000
+   t+12s fan1=2866 fan2=0 pkg=41000 vram=48000
+   t+14s fan1=2747 fan2=0 pkg=41000 vram=48000
+   t+16s fan1=2686 fan2=0 pkg=41000 vram=48000
+mbox 0x00017d: status 0 (ok) data0=0x00000000 data1=0x00000000
+mbox 0x00027d: status 0 (ok) data0=0x00000000 data1=0x00000000
+mbox 0x00027d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== table: (55C,20%) (70C,30%) (100C,100%) (3 points, odd)
+   t+2s fan1=2563 fan2=0 pkg=41000 vram=48000
+   t+4s fan1=2537 fan2=0 pkg=41000 vram=48000
+   t+6s fan1=2448 fan2=0 pkg=40000 vram=48000
+   t+8s fan1=2358 fan2=0 pkg=40000 vram=48000
+   t+10s fan1=2239 fan2=0 pkg=40000 vram=48000
+   t+12s fan1=2208 fan2=0 pkg=40000 vram=48000
+   t+14s fan1=2090 fan2=0 pkg=40000 vram=48000
+   t+16s fan1=2000 fan2=0 pkg=40000 vram=46000
+done

@@ -1,0 +1,37 @@
+Device [1] '/dev/mei0': 8086:56a0 172f:3937 0000:09:00.00
+---
+Device: FW Version: DG02_1.3266
+---
+Device: Fw Data Version: Format 1, Major Version: 101, OEM Manufacturing Data Version: 0, Major VCN: 1
+    OEM Manufacturing Data Version FITB: 999999, Flags: 0X00000000, ARB SVN: 999999, ARB SVN FITB: 999999
+---
+OPROM CODE Version: 14 00 31 04 00 00 00 00
+---
+OPROM DATA Version: 14 00 28 04 00 00 00 00
+---
+Error: Wrong argument --device
+
+igsc fw update [options] [--device <dev>] --image  <image>
+igsc fw version [--device <dev>] | --image <file> 
+igsc fw status <index> [--device <dev>]
+igsc fw hwconfig [--check] [--device <dev> | --image  <image>]
+
+Update firmware partition
+Retrieve version from the devices or the supplied image
+Retrieve firmware status register values from device
+
+OPTIONS:
+
+    -a | --allow-downgrade
+            allow downgrade or override the same version
+    -d | --device <device>
+            device to be updated
+    -i | --image <image file>
+            supplied image
+    -c | --check
+            check whether firmware is compatible with the device
+    -f | --force
+            force fw update
+
+---
+device: hw sku: [ SOC1 ] hw step: [ n/a ] oprom code device IDs check is not enforced, flags: 0x0000, debug_config: 0x0000

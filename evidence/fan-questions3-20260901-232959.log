@@ -1,0 +1,415 @@
+23:29:59 == fan-questions3 20260901-232959 card=/sys/class/drm/card0 hwmon=/sys/class/drm/card0/device/hwmon/hwmon4
+23:29:59    t+0s fan1=30 pkg=50C vram=56C rs=active
+23:29:59 #### Q14 model test (marker 40 % = ~1573 rpm; 30 % ~1100-1400; 60 % ~2430; 100 % ~3520)
+  user   (2 points): 0C:40% 110C:40%
+23:29:59 -- marker 0:40,110:40
+23:30:04    t+5s fan1=1053 pkg=50C vram=56C
+23:30:09    t+10s fan1=1760 pkg=48C vram=56C
+23:30:14    t+15s fan1=1676 pkg=47C vram=54C
+23:30:19    t+20s fan1=1688 pkg=46C vram=54C
+23:30:24    t+25s fan1=1748 pkg=46C vram=52C
+23:30:29    t+30s fan1=1641 pkg=45C vram=52C
+23:30:34    t+35s fan1=1748 pkg=44C vram=52C
+23:30:39    t+40s fan1=1688 pkg=44C vram=52C
+23:30:39    STATS min=1053 mean=1625 max=1760 settled=1706
+23:30:39 -- a: 0:100,1:30 (decreasing speed) -> rejected => stays 40 %
+23:30:39 -- curve 0:100,1:30
+point 1 (1C:30%) below previous (0C:100%); table must be non-decreasing
+23:30:39 curve failed
+23:30:44    t+5s fan1=1697 pkg=43C vram=50C
+23:30:49    t+10s fan1=1724 pkg=43C vram=50C
+23:30:54    t+15s fan1=1676 pkg=42C vram=50C
+23:30:59    t+20s fan1=1736 pkg=42C vram=50C
+23:31:04    t+25s fan1=1712 pkg=42C vram=50C
+23:31:09    t+30s fan1=1665 pkg=41C vram=48C
+23:31:14    t+35s fan1=1736 pkg=41C vram=48C
+23:31:19    t+40s fan1=1664 pkg=41C vram=48C
+23:31:24    t+45s fan1=1724 pkg=41C vram=48C
+23:31:29    t+50s fan1=1700 pkg=40C vram=48C
+23:31:34    t+55s fan1=1747 pkg=40C vram=48C
+23:31:39    t+60s fan1=1641 pkg=40C vram=48C
+23:31:39    STATS min=1641 mean=1701 max=1747 settled=1702
+  user   (2 points): 0C:40% 110C:40%
+23:31:39 -- marker 0:40,110:40
+23:31:44    t+5s fan1=1770 pkg=40C vram=48C
+23:31:49    t+10s fan1=1628 pkg=40C vram=46C
+23:31:54    t+15s fan1=1760 pkg=40C vram=46C
+23:31:59    t+20s fan1=1664 pkg=40C vram=46C
+23:32:04    t+25s fan1=1760 pkg=39C vram=46C
+23:32:09    t+30s fan1=1652 pkg=39C vram=46C
+23:32:14    t+35s fan1=1784 pkg=39C vram=46C
+23:32:19    t+40s fan1=1653 pkg=39C vram=46C
+23:32:19    STATS min=1628 mean=1708 max=1784 settled=1712
+23:32:19 -- b: 0:30,0:100 (equal temps)
+23:32:19 -- curve 0:30,0:100
+  user   (2 points): 0C:30% 0C:100%
+23:32:24    t+5s fan1=1758 pkg=39C vram=46C
+23:32:29    t+10s fan1=1592 pkg=39C vram=46C
+23:32:34    t+15s fan1=803 pkg=39C vram=46C
+23:32:39    t+20s fan1=1329 pkg=39C vram=46C
+23:32:44    t+25s fan1=1365 pkg=39C vram=46C
+23:32:49    t+30s fan1=1377 pkg=39C vram=46C
+23:32:54    t+35s fan1=1054 pkg=39C vram=46C
+23:32:59    t+40s fan1=1066 pkg=39C vram=46C
+23:33:04    t+45s fan1=1377 pkg=39C vram=46C
+23:33:09    t+50s fan1=1365 pkg=39C vram=46C
+23:33:14    t+55s fan1=1389 pkg=39C vram=46C
+23:33:19    t+60s fan1=767 pkg=39C vram=46C
+23:33:19    STATS min=767 mean=1270 max=1758 settled=1169
+  user   (2 points): 0C:40% 110C:40%
+23:33:19 -- marker 0:40,110:40
+23:33:24    t+5s fan1=1364 pkg=39C vram=46C
+23:33:29    t+10s fan1=1616 pkg=39C vram=46C
+23:33:34    t+15s fan1=1712 pkg=39C vram=46C
+23:33:40    t+20s fan1=1712 pkg=39C vram=46C
+23:33:45    t+25s fan1=1712 pkg=39C vram=46C
+23:33:50    t+30s fan1=1700 pkg=39C vram=46C
+23:33:55    t+35s fan1=1712 pkg=39C vram=44C
+23:34:00    t+40s fan1=1700 pkg=39C vram=46C
+23:34:00    STATS min=1364 mean=1653 max=1712 settled=1706
+23:34:00 -- c: 0:30,40:60,110:100 -> 60 % if reading >= 40
+23:34:00 -- curve 0:30,40:60,110:100
+  user   (3 points): 0C:30% 40C:60% 110C:100%
+23:34:05    t+5s fan1=1985 pkg=39C vram=44C
+23:34:10    t+10s fan1=2634 pkg=38C vram=44C
+23:34:15    t+15s fan1=2562 pkg=38C vram=44C
+23:34:20    t+20s fan1=2346 pkg=38C vram=44C
+23:34:25    t+25s fan1=2143 pkg=38C vram=44C
+23:34:30    t+30s fan1=2322 pkg=38C vram=44C
+23:34:35    t+35s fan1=2335 pkg=38C vram=44C
+23:34:40    t+40s fan1=2383 pkg=38C vram=44C
+23:34:45    t+45s fan1=2359 pkg=38C vram=44C
+23:34:50    t+50s fan1=2334 pkg=37C vram=44C
+23:34:55    t+55s fan1=2383 pkg=37C vram=44C
+23:35:00    t+60s fan1=2335 pkg=37C vram=44C
+23:35:05    t+65s fan1=2394 pkg=37C vram=44C
+23:35:10    t+70s fan1=2359 pkg=37C vram=44C
+23:35:15    t+75s fan1=2287 pkg=37C vram=44C
+23:35:15    STATS min=1985 mean=2344 max=2634 settled=2354
+  user   (2 points): 0C:40% 110C:40%
+23:35:15 -- marker 0:40,110:40
+23:35:20    t+5s fan1=2428 pkg=37C vram=44C
+23:35:25    t+10s fan1=2263 pkg=37C vram=42C
+23:35:30    t+15s fan1=2035 pkg=37C vram=44C
+23:35:35    t+20s fan1=1784 pkg=37C vram=44C
+23:35:40    t+25s fan1=1533 pkg=37C vram=44C
+23:35:45    t+30s fan1=1401 pkg=37C vram=44C
+23:35:50    t+35s fan1=1365 pkg=37C vram=44C
+23:35:55    t+40s fan1=1545 pkg=38C vram=44C
+23:35:55    STATS min=1365 mean=1794 max=2428 settled=1461
+23:35:55 -- d: 0:30,60:60,110:100 -> 30 % if reading < 60
+23:35:55 -- curve 0:30,60:60,110:100
+  user   (3 points): 0C:30% 60C:60% 110C:100%
+23:36:00    t+5s fan1=1937 pkg=38C vram=44C
+23:36:05    t+10s fan1=2095 pkg=37C vram=44C
+23:36:10    t+15s fan1=2048 pkg=37C vram=44C
+23:36:15    t+20s fan1=2107 pkg=37C vram=44C
+23:36:20    t+25s fan1=2035 pkg=37C vram=44C
+23:36:25    t+30s fan1=2012 pkg=37C vram=44C
+23:36:30    t+35s fan1=2047 pkg=37C vram=44C
+23:36:35    t+40s fan1=2048 pkg=37C vram=44C
+23:36:40    t+45s fan1=1987 pkg=37C vram=44C
+23:36:45    t+50s fan1=2095 pkg=37C vram=44C
+23:36:50    t+55s fan1=2000 pkg=37C vram=44C
+23:36:55    t+60s fan1=2035 pkg=37C vram=44C
+23:37:00    t+65s fan1=2083 pkg=37C vram=44C
+23:37:05    t+70s fan1=2000 pkg=37C vram=44C
+23:37:10    t+75s fan1=1999 pkg=37C vram=44C
+23:37:10    STATS min=1937 mean=2035 max=2107 settled=2030
+  user   (2 points): 0C:40% 110C:40%
+23:37:10 -- marker 0:40,110:40
+23:37:15    t+5s fan1=2069 pkg=37C vram=44C
+23:37:20    t+10s fan1=1868 pkg=37C vram=44C
+23:37:25    t+15s fan1=1617 pkg=37C vram=44C
+23:37:30    t+20s fan1=1437 pkg=38C vram=44C
+23:37:35    t+25s fan1=1616 pkg=38C vram=44C
+23:37:40    t+30s fan1=1760 pkg=38C vram=44C
+23:37:45    t+35s fan1=1653 pkg=38C vram=44C
+23:37:50    t+40s fan1=1760 pkg=38C vram=44C
+23:37:50    STATS min=1437 mean=1722 max=2069 settled=1697
+23:37:50 -- e: 0:30,40:60,45:100 -> 60 % if last point is a sentinel, 100 % if reading >= 45 selects it
+23:37:50 -- curve 0:30,40:60,45:100
+  user   (3 points): 0C:30% 40C:60% 45C:100%
+23:37:55    t+5s fan1=1865 pkg=38C vram=44C
+23:38:00    t+10s fan1=2538 pkg=37C vram=44C
+23:38:05    t+15s fan1=2550 pkg=37C vram=44C
+23:38:10    t+20s fan1=2335 pkg=37C vram=44C
+23:38:15    t+25s fan1=2227 pkg=37C vram=44C
+23:38:20    t+30s fan1=2371 pkg=37C vram=44C
+23:38:25    t+35s fan1=2322 pkg=37C vram=44C
+23:38:30    t+40s fan1=2371 pkg=37C vram=44C
+23:38:35    t+45s fan1=2334 pkg=37C vram=42C
+23:38:40    t+50s fan1=2335 pkg=37C vram=42C
+23:38:45    t+55s fan1=2431 pkg=37C vram=44C
+23:38:50    t+60s fan1=2310 pkg=37C vram=44C
+23:38:55    t+65s fan1=2323 pkg=37C vram=42C
+23:39:00    t+70s fan1=2514 pkg=37C vram=42C
+23:39:05    t+75s fan1=2323 pkg=37C vram=42C
+23:39:05    STATS min=1865 mean=2343 max=2550 settled=2367
+  user   (2 points): 0C:40% 110C:40%
+23:39:05 -- marker 0:40,110:40
+23:39:10    t+5s fan1=2093 pkg=37C vram=42C
+23:39:15    t+10s fan1=1856 pkg=37C vram=42C
+23:39:20    t+15s fan1=1592 pkg=37C vram=44C
+23:39:25    t+20s fan1=1449 pkg=37C vram=42C
+23:39:30    t+25s fan1=1700 pkg=37C vram=44C
+23:39:35    t+30s fan1=1724 pkg=37C vram=42C
+23:39:40    t+35s fan1=1676 pkg=37C vram=44C
+23:39:45    t+40s fan1=1724 pkg=37C vram=44C
+23:39:45    STATS min=1449 mean=1726 max=2093 settled=1706
+23:39:45 -- f: 0:30,1:60,110:100 (count 3, step at 1 C) -> 60 %
+23:39:45 -- curve 0:30,1:60,110:100
+  user   (3 points): 0C:30% 1C:60% 110C:100%
+23:39:50    t+5s fan1=1841 pkg=37C vram=44C
+23:39:55    t+10s fan1=2646 pkg=37C vram=44C
+23:40:01    t+15s fan1=2790 pkg=37C vram=44C
+23:40:06    t+20s fan1=2610 pkg=37C vram=42C
+23:40:11    t+25s fan1=2407 pkg=37C vram=42C
+23:40:16    t+30s fan1=2179 pkg=37C vram=42C
+23:40:21    t+35s fan1=2227 pkg=37C vram=42C
+23:40:26    t+40s fan1=2442 pkg=37C vram=44C
+23:40:31    t+45s fan1=2395 pkg=37C vram=42C
+23:40:36    t+50s fan1=2467 pkg=37C vram=42C
+23:40:41    t+55s fan1=2442 pkg=37C vram=42C
+23:40:46    t+60s fan1=2347 pkg=37C vram=42C
+23:40:51    t+65s fan1=2443 pkg=37C vram=42C
+23:40:56    t+70s fan1=2418 pkg=37C vram=42C
+23:41:01    t+75s fan1=2466 pkg=37C vram=42C
+23:41:01    STATS min=1841 mean=2408 max=2790 settled=2427
+23:41:01 #### Q14f sensor sweep: 0:30,T:60,110:100 — flips 60 -> 30 where T passes the firmware's reading
+23:41:01 -- curve 0:30,34:60,110:100
+  user   (3 points): 0C:30% 34C:60% 110C:100%
+23:41:06    t+5s fan1=2403 pkg=37C vram=42C
+23:41:11    t+10s fan1=2382 pkg=37C vram=42C
+23:41:16    t+15s fan1=2442 pkg=37C vram=42C
+23:41:21    t+20s fan1=2407 pkg=37C vram=42C
+23:41:26    t+25s fan1=2478 pkg=37C vram=42C
+23:41:31    t+30s fan1=2383 pkg=37C vram=42C
+23:41:36    t+35s fan1=2478 pkg=37C vram=42C
+23:41:41    t+40s fan1=2407 pkg=37C vram=42C
+23:41:46    t+45s fan1=2382 pkg=37C vram=42C
+23:41:51    t+50s fan1=2394 pkg=37C vram=42C
+23:41:56    t+55s fan1=2514 pkg=37C vram=42C
+23:42:01    t+60s fan1=2370 pkg=37C vram=42C
+23:42:01    STATS min=2370 mean=2420 max=2514 settled=2424
+23:42:01 -- curve 0:30,38:60,110:100
+  user   (3 points): 0C:30% 38C:60% 110C:100%
+23:42:06    t+5s fan1=2380 pkg=37C vram=42C
+23:42:11    t+10s fan1=2382 pkg=36C vram=42C
+23:42:16    t+15s fan1=2395 pkg=37C vram=42C
+23:42:21    t+20s fan1=2382 pkg=37C vram=42C
+23:42:26    t+25s fan1=2275 pkg=37C vram=42C
+23:42:31    t+30s fan1=2586 pkg=37C vram=42C
+23:42:36    t+35s fan1=2467 pkg=37C vram=42C
+23:42:41    t+40s fan1=2263 pkg=37C vram=42C
+23:42:46    t+45s fan1=2334 pkg=37C vram=42C
+23:42:51    t+50s fan1=2371 pkg=37C vram=42C
+23:42:56    t+55s fan1=2359 pkg=37C vram=42C
+23:43:01    t+60s fan1=2490 pkg=37C vram=42C
+23:43:01    STATS min=2263 mean=2390 max=2586 settled=2380
+23:43:01 -- curve 0:30,42:60,110:100
+  user   (3 points): 0C:30% 42C:60% 110C:100%
+23:43:06    t+5s fan1=2296 pkg=37C vram=42C
+23:43:11    t+10s fan1=2239 pkg=37C vram=42C
+23:43:16    t+15s fan1=2311 pkg=37C vram=42C
+23:43:21    t+20s fan1=2275 pkg=37C vram=42C
+23:43:26    t+25s fan1=2335 pkg=37C vram=42C
+23:43:31    t+30s fan1=2239 pkg=37C vram=42C
+23:43:36    t+35s fan1=2335 pkg=37C vram=42C
+23:43:41    t+40s fan1=2263 pkg=37C vram=42C
+23:43:46    t+45s fan1=2251 pkg=37C vram=42C
+23:43:51    t+50s fan1=2322 pkg=37C vram=42C
+23:43:56    t+55s fan1=2275 pkg=37C vram=42C
+23:44:01    t+60s fan1=2323 pkg=37C vram=42C
+23:44:01    STATS min=2239 mean=2288 max=2335 settled=2294
+23:44:01 -- curve 0:30,46:60,110:100
+  user   (3 points): 0C:30% 46C:60% 110C:100%
+23:44:06    t+5s fan1=2213 pkg=37C vram=42C
+23:44:11    t+10s fan1=2215 pkg=37C vram=42C
+23:44:16    t+15s fan1=2275 pkg=37C vram=42C
+23:44:21    t+20s fan1=2179 pkg=37C vram=42C
+23:44:26    t+25s fan1=2251 pkg=37C vram=42C
+23:44:31    t+30s fan1=2227 pkg=37C vram=42C
+23:44:36    t+35s fan1=2239 pkg=37C vram=42C
+23:44:41    t+40s fan1=2227 pkg=37C vram=42C
+23:44:46    t+45s fan1=2215 pkg=37C vram=42C
+23:44:51    t+50s fan1=2215 pkg=37C vram=42C
+23:44:56    t+55s fan1=2275 pkg=37C vram=42C
+23:45:01    t+60s fan1=2179 pkg=37C vram=42C
+23:45:01    STATS min=2179 mean=2225 max=2275 settled=2225
+23:45:01 -- curve 0:30,50:60,110:100
+  user   (3 points): 0C:30% 50C:60% 110C:100%
+23:45:06    t+5s fan1=2248 pkg=37C vram=42C
+23:45:11    t+10s fan1=2167 pkg=37C vram=42C
+23:45:16    t+15s fan1=2143 pkg=37C vram=42C
+23:45:21    t+20s fan1=2179 pkg=37C vram=42C
+23:45:26    t+25s fan1=2214 pkg=37C vram=42C
+23:45:31    t+30s fan1=2095 pkg=37C vram=42C
+23:45:36    t+35s fan1=2239 pkg=37C vram=42C
+23:45:41    t+40s fan1=2143 pkg=37C vram=42C
+23:45:46    t+45s fan1=2167 pkg=37C vram=42C
+23:45:51    t+50s fan1=2191 pkg=37C vram=42C
+23:45:56    t+55s fan1=2119 pkg=37C vram=42C
+23:46:01    t+60s fan1=2239 pkg=37C vram=42C
+23:46:01    STATS min=2095 mean=2178 max=2248 settled=2183
+23:46:01 -- curve 0:30,54:60,110:100
+  user   (3 points): 0C:30% 54C:60% 110C:100%
+23:46:06    t+5s fan1=2093 pkg=37C vram=42C
+23:46:11    t+10s fan1=2179 pkg=37C vram=42C
+23:46:16    t+15s fan1=2095 pkg=37C vram=42C
+23:46:21    t+20s fan1=2167 pkg=37C vram=42C
+23:46:27    t+25s fan1=2131 pkg=37C vram=42C
+23:46:32    t+30s fan1=2143 pkg=37C vram=42C
+23:46:37    t+35s fan1=2155 pkg=37C vram=42C
+23:46:42    t+40s fan1=2108 pkg=37C vram=42C
+23:46:47    t+45s fan1=2167 pkg=37C vram=42C
+23:46:52    t+50s fan1=2179 pkg=37C vram=42C
+23:46:57    t+55s fan1=2095 pkg=37C vram=42C
+23:47:02    t+60s fan1=2155 pkg=37C vram=42C
+23:47:02    STATS min=2093 mean=2138 max=2179 settled=2143
+23:47:02 -- curve 0:30,58:60,110:100
+  user   (3 points): 0C:30% 58C:60% 110C:100%
+23:47:07    t+5s fan1=2081 pkg=37C vram=42C
+23:47:12    t+10s fan1=2084 pkg=37C vram=42C
+23:47:17    t+15s fan1=2084 pkg=37C vram=42C
+23:47:22    t+20s fan1=2095 pkg=37C vram=42C
+23:47:27    t+25s fan1=2072 pkg=37C vram=42C
+23:47:32    t+30s fan1=2059 pkg=37C vram=42C
+23:47:37    t+35s fan1=2072 pkg=37C vram=42C
+23:47:42    t+40s fan1=2107 pkg=37C vram=42C
+23:47:47    t+45s fan1=2060 pkg=37C vram=42C
+23:47:52    t+50s fan1=2083 pkg=37C vram=42C
+23:47:57    t+55s fan1=2084 pkg=37C vram=42C
+23:48:02    t+60s fan1=2095 pkg=37C vram=42C
+23:48:02    STATS min=2059 mean=2081 max=2107 settled=2083
+23:48:02 -- curve 0:30,62:60,110:100
+  user   (3 points): 0C:30% 62C:60% 110C:100%
+23:48:07    t+5s fan1=2045 pkg=37C vram=42C
+23:48:12    t+10s fan1=2023 pkg=37C vram=42C
+23:48:17    t+15s fan1=2024 pkg=37C vram=42C
+23:48:22    t+20s fan1=2107 pkg=37C vram=42C
+23:48:27    t+25s fan1=1964 pkg=37C vram=42C
+23:48:32    t+30s fan1=2071 pkg=37C vram=42C
+23:48:37    t+35s fan1=2060 pkg=37C vram=44C
+23:48:42    t+40s fan1=1987 pkg=37C vram=42C
+23:48:47    t+45s fan1=2095 pkg=37C vram=44C
+23:48:52    t+50s fan1=1987 pkg=37C vram=42C
+23:48:57    t+55s fan1=2060 pkg=37C vram=44C
+23:49:02    t+60s fan1=2059 pkg=37C vram=42C
+23:49:02    STATS min=1964 mean=2040 max=2107 settled=2041
+  user   (2 points): 0C:40% 110C:40%
+23:49:02 -- marker 0:40,110:40
+23:49:07    t+5s fan1=1878 pkg=37C vram=42C
+23:49:12    t+10s fan1=1688 pkg=37C vram=42C
+23:49:17    t+15s fan1=1676 pkg=37C vram=42C
+23:49:22    t+20s fan1=1700 pkg=37C vram=44C
+23:49:27    t+25s fan1=1712 pkg=37C vram=44C
+23:49:32    t+30s fan1=1736 pkg=37C vram=42C
+23:49:37    t+35s fan1=1629 pkg=37C vram=44C
+23:49:42    t+40s fan1=1772 pkg=37C vram=44C
+23:49:42    STATS min=1629 mean=1723 max=1878 settled=1712
+23:49:42 -- g: count 1 + (0:100) -> stock (0 rpm with bursts) if the single point is a sentinel
+23:49:42 raw 0x7d 1 0 1
+mbox 0x00017d: status 0 (ok) data0=0x00000000 data1=0x00000000
+23:49:42 raw 0x7d 2 0 0x00006400
+mbox 0x00027d: status 0 (ok) data0=0x00000000 data1=0x00000000
+23:49:47    t+5s fan1=1983 pkg=37C vram=44C
+23:49:52    t+10s fan1=2789 pkg=37C vram=44C
+23:49:57    t+15s fan1=3471 pkg=37C vram=42C
+23:50:02    t+20s fan1=3412 pkg=37C vram=42C
+23:50:07    t+25s fan1=3244 pkg=37C vram=42C
+23:50:12    t+30s fan1=3089 pkg=37C vram=42C
+23:50:17    t+35s fan1=2921 pkg=37C vram=42C
+23:50:22    t+40s fan1=2730 pkg=37C vram=42C
+23:50:27    t+45s fan1=2658 pkg=37C vram=42C
+23:50:32    t+50s fan1=3077 pkg=37C vram=42C
+23:50:37    t+55s fan1=3005 pkg=36C vram=42C
+23:50:42    t+60s fan1=3077 pkg=36C vram=42C
+23:50:47    t+65s fan1=2993 pkg=36C vram=42C
+23:50:52    t+70s fan1=2993 pkg=36C vram=42C
+23:50:57    t+75s fan1=3005 pkg=36C vram=42C
+23:50:57    STATS min=1983 mean=2963 max=3471 settled=2942
+  user   (2 points): 0C:40% 110C:40%
+23:50:57 -- marker 0:40,110:40
+23:51:02    t+5s fan1=2978 pkg=36C vram=42C
+23:51:07    t+10s fan1=2802 pkg=36C vram=42C
+23:51:12    t+15s fan1=2586 pkg=36C vram=42C
+23:51:17    t+20s fan1=2407 pkg=36C vram=42C
+23:51:22    t+25s fan1=2191 pkg=36C vram=42C
+23:51:27    t+30s fan1=1964 pkg=37C vram=42C
+23:51:32    t+35s fan1=1676 pkg=37C vram=42C
+23:51:37    t+40s fan1=1473 pkg=37C vram=42C
+23:51:37    STATS min=1473 mean=2259 max=2978 settled=1826
+23:51:37 -- h: [Q9g replay] auto 40 s, then count 2 + pair (0:100,40:30) -> 40 % if count re-arms the marker and the pair is rejected
+user table cleared, firmware stock curve active
+23:52:17    t+40s fan1=33 pkg=40C vram=46C rs=active
+23:52:17 raw 0x7d 1 0 2
+mbox 0x00017d: status 0 (ok) data0=0x00000000 data1=0x00000000
+23:52:17 raw 0x7d 2 0 0x1e286400
+mbox 0x00027d: status 0 (ok) data0=0x00000000 data1=0x00000000
+23:52:22    t+5s fan1=908 pkg=40C vram=46C
+23:52:27    t+10s fan1=2299 pkg=40C vram=46C
+23:52:32    t+15s fan1=3125 pkg=39C vram=46C
+23:52:37    t+20s fan1=3615 pkg=38C vram=44C
+23:52:42    t+25s fan1=3627 pkg=38C vram=44C
+23:52:47    t+30s fan1=3628 pkg=38C vram=44C
+23:52:52    t+35s fan1=3615 pkg=37C vram=44C
+23:52:57    t+40s fan1=3615 pkg=37C vram=44C
+23:53:02    t+45s fan1=3592 pkg=37C vram=42C
+23:53:07    t+50s fan1=3603 pkg=37C vram=42C
+23:53:12    t+55s fan1=3604 pkg=37C vram=42C
+23:53:17    t+60s fan1=3603 pkg=37C vram=42C
+23:53:17    STATS min=908 mean=3236 max=3628 settled=3605
+  user   (2 points): 0C:40% 110C:40%
+23:53:17 -- marker 0:40,110:40
+23:53:23    t+5s fan1=3612 pkg=36C vram=42C
+23:53:28    t+10s fan1=3520 pkg=36C vram=42C
+23:53:33    t+15s fan1=3292 pkg=36C vram=42C
+23:53:38    t+20s fan1=3148 pkg=36C vram=42C
+23:53:43    t+25s fan1=2981 pkg=36C vram=42C
+23:53:48    t+30s fan1=2814 pkg=36C vram=42C
+23:53:53    t+35s fan1=2634 pkg=36C vram=42C
+23:53:58    t+40s fan1=2430 pkg=36C vram=42C
+23:53:58    STATS min=2430 mean=3053 max=3612 settled=2714
+23:53:58 -- i: [Q9a replay] auto 40 s, then pair only (0:100,110:100) without count
+user table cleared, firmware stock curve active
+23:54:38    t+40s fan1=921 pkg=38C vram=44C rs=active
+23:54:38 raw 0x7d 2 0 0x646e6400
+mbox 0x00027d: status 0 (ok) data0=0x00000000 data1=0x00000000
+23:54:43    t+5s fan1=849 pkg=39C vram=44C
+23:54:48    t+10s fan1=1341 pkg=39C vram=44C
+23:54:53    t+15s fan1=1377 pkg=39C vram=44C
+23:54:58    t+20s fan1=1365 pkg=38C vram=44C
+23:55:03    t+25s fan1=1389 pkg=38C vram=44C
+23:55:08    t+30s fan1=1377 pkg=39C vram=44C
+23:55:13    t+35s fan1=1257 pkg=39C vram=44C
+23:55:18    t+40s fan1=1209 pkg=39C vram=44C
+23:55:23    t+45s fan1=1365 pkg=39C vram=44C
+23:55:28    t+50s fan1=1377 pkg=39C vram=44C
+23:55:33    t+55s fan1=1090 pkg=39C vram=44C
+23:55:38    t+60s fan1=1365 pkg=39C vram=44C
+23:55:38    STATS min=849 mean=1280 max=1389 settled=1277
+23:55:38 -- j: then count 2 -> 100 % if the pair was stored and count arms it
+23:55:38 raw 0x7d 1 0 2
+mbox 0x00017d: status 0 (ok) data0=0x00000000 data1=0x00000000
+23:55:43    t+5s fan1=1387 pkg=39C vram=44C
+23:55:48    t+10s fan1=1114 pkg=39C vram=44C
+23:55:53    t+15s fan1=1365 pkg=39C vram=46C
+23:55:58    t+20s fan1=1389 pkg=39C vram=44C
+23:56:03    t+25s fan1=1089 pkg=39C vram=44C
+23:56:08    t+30s fan1=1377 pkg=39C vram=44C
+23:56:13    t+35s fan1=1377 pkg=39C vram=44C
+23:56:18    t+40s fan1=1389 pkg=39C vram=44C
+23:56:23    t+45s fan1=1114 pkg=39C vram=44C
+23:56:28    t+50s fan1=1377 pkg=39C vram=44C
+23:56:33    t+55s fan1=1389 pkg=39C vram=46C
+23:56:38    t+60s fan1=1198 pkg=39C vram=44C
+23:56:38    STATS min=1089 mean=1297 max=1389 settled=1307
+user table cleared, firmware stock curve active
+23:56:48    t+10s fan1=0 pkg=39C vram=44C rs=active
+23:56:58    t+20s fan1=0 pkg=40C vram=46C rs=active
+23:57:08    t+30s fan1=0 pkg=41C vram=46C rs=active
+23:57:08 ALL DONE
+23:57:08 display power on
+user table cleared, firmware stock curve active
+23:57:08 cleanup: stock curve restored

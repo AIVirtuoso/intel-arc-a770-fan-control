@@ -1,0 +1,69 @@
+== baseline
+   t+2s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+4s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+6s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+8s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+10s fan1=0 fan2=0 pkg=51000 vram=56000
+mbox 0x00007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== p1=0 p2=0 d0=100
+   t+2s fan1=716 fan2=0 pkg=51000 vram=56000
+   t+4s fan1=1195 fan2=0 pkg=50000 vram=56000
+   t+6s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+8s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+10s fan1=0 fan2=0 pkg=50000 vram=56000
+mbox 0x00007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== p1=0 p2=0 d0=0x6400
+   t+2s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+4s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+6s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+8s fan1=0 fan2=0 pkg=51000 vram=56000
+   t+10s fan1=0 fan2=0 pkg=51000 vram=56000
+mbox 0x00017d: status 0 (ok) data0=0x00000000 data1=0x00000000
+mbox 0x00007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== BMG seq fan0: point(0C,100%) + commit 1
+   t+2s fan1=716 fan2=0 pkg=51000 vram=56000
+   t+4s fan1=1134 fan2=0 pkg=50000 vram=56000
+   t+6s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+8s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+10s fan1=0 fan2=0 pkg=50000 vram=56000
+mbox 0x01017d: status 0 (ok) data0=0x00000000 data1=0x00000000
+mbox 0x01007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== BMG seq fan1: point(0C,100%) + commit 1
+   t+2s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+4s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+6s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+8s fan1=329 fan2=0 pkg=51000 vram=56000
+   t+10s fan1=1075 fan2=0 pkg=50000 vram=56000
+mbox 0x00007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+mbox 0x01007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== revert: commit 0 on both fans
+   t+2s fan1=478 fan2=0 pkg=50000 vram=56000
+   t+4s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+6s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+8s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+10s fan1=0 fan2=0 pkg=50000 vram=56000
+mbox 0x00007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+mbox 0x00007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+mbox 0x00007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== d0=0x64,0xff,0xff00
+   t+2s fan1=30 fan2=0 pkg=51000 vram=56000
+   t+4s fan1=836 fan2=0 pkg=50000 vram=56000
+   t+6s fan1=1015 fan2=0 pkg=50000 vram=56000
+   t+8s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+10s fan1=0 fan2=0 pkg=50000 vram=56000
+mbox 0x00007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+mbox 0x00007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== d1=0x64 then d1=0x6400
+   t+2s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+4s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+6s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+8s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+10s fan1=30 fan2=0 pkg=50000 vram=56000
+mbox 0x00007d: status 0 (ok) data0=0x00000000 data1=0x00000000
+== final d0=d1=0
+   t+2s fan1=866 fan2=0 pkg=50000 vram=56000
+   t+4s fan1=986 fan2=0 pkg=50000 vram=56000
+   t+6s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+8s fan1=0 fan2=0 pkg=50000 vram=56000
+   t+10s fan1=0 fan2=0 pkg=50000 vram=56000
+done

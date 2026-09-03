@@ -1,0 +1,42 @@
+fan table committed: flat 60% (0C..110C)
+== xe-fan set 60
+   t+5s fan1=935 fan2=0 pkg=50000
+   t+10s fan1=2312 fan2=0 pkg=48000
+   t+15s fan1=2995 fan2=0 pkg=46000
+   t+20s fan1=2959 fan2=0 pkg=45000
+   t+25s fan1=2768 fan2=0 pkg=44000
+   t+30s fan1=2576 fan2=0 pkg=43000
+   t+35s fan1=2373 fan2=0 pkg=42000
+   t+40s fan1=2145 fan2=0 pkg=42000
+   t+45s fan1=1941 fan2=0 pkg=42000
+   t+50s fan1=2289 fan2=0 pkg=41000
+   t+55s fan1=2480 fan2=0 pkg=41000
+   t+60s fan1=2420 fan2=0 pkg=40000
+  user   (4 points): 40C:30% 60C:50% 80C:80% 90C:100%
+== xe-fan curve 40:30,60:50,80:80,90:100 (pkg ~40C -> expect 30%)
+   t+5s fan1=2384 fan2=0 pkg=40000
+   t+10s fan1=2169 fan2=0 pkg=40000
+   t+15s fan1=1953 fan2=0 pkg=40000
+   t+20s fan1=1713 fan2=0 pkg=40000
+   t+25s fan1=1450 fan2=0 pkg=40000
+   t+30s fan1=839 fan2=0 pkg=40000
+   t+35s fan1=1294 fan2=0 pkg=40000
+   t+40s fan1=1378 fan2=0 pkg=40000
+   t+45s fan1=1378 fan2=0 pkg=40000
+   t+50s fan1=1306 fan2=0 pkg=40000
+   t+55s fan1=839 fan2=0 pkg=40000
+   t+60s fan1=1366 fan2=0 pkg=40000
+user table cleared, firmware stock curve active
+== xe-fan auto
+   t+5s fan1=1019 fan2=0 pkg=40000
+   t+10s fan1=0 fan2=0 pkg=40000
+   t+15s fan1=0 fan2=0 pkg=41000
+   t+20s fan1=0 fan2=0 pkg=41000
+   t+25s fan1=0 fan2=0 pkg=41000
+   t+30s fan1=0 fan2=0 pkg=42000
+   t+35s fan1=0 fan2=0 pkg=42000
+   t+40s fan1=0 fan2=0 pkg=43000
+   t+45s fan1=0 fan2=0 pkg=43000
+   t+50s fan1=0 fan2=0 pkg=44000
+   t+55s fan1=0 fan2=0 pkg=44000
+   t+60s fan1=0 fan2=0 pkg=44000
