@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// xe-fan — user fan curves for Intel Arc under the xe driver, from userspace,
+// xe-fan — user fan curves for Intel Arc under i915 or xe, from userspace,
 // by speaking the PCODE FAN_SPEED_CONTROL mailbox (0x7D) through BAR0.
 //
 // Two protocols share that command. The firmware picks one by platform and
@@ -134,7 +134,7 @@ static int write_str(const char *path, const char *s) {
 	return r;
 }
 
-static void find_xe_device(void) {
+static void find_drm_device(void) {
 	DIR *d = opendir("/sys/class/drm");
 	struct dirent *e;
 	if (!d) die("opendir /sys/class/drm: %s", strerror(errno));
@@ -145,7 +145,8 @@ static void find_xe_device(void) {
 		ssize_t n = readlink(p, drv, sizeof drv - 1);
 		if (n < 0) continue;
 		drv[n] = 0;
-		if (strcmp(strrchr(drv, '/') + 1, "xe")) continue;
+		const char *driver = strrchr(drv, '/') + 1;
+		if (strcmp(driver, "xe") && strcmp(driver, "i915")) continue;
 		snprintf(p, sizeof p, "/sys/class/drm/%s/device", e->d_name);
 		char *real = realpath(p, NULL);
 		if (!real) continue;
@@ -154,7 +155,7 @@ static void find_xe_device(void) {
 		break;
 	}
 	closedir(d);
-	if (!bdf[0]) die("no xe-bound DRM device found");
+	if (!bdf[0]) die("no i915/xe-bound DRM device found");
 }
 
 static void restore_pm(void) {
@@ -169,7 +170,7 @@ static void on_signal(int sig) { restore_pm(); _exit(128 + sig); }
 
 static void open_device(void) {
 	char p[256];
-	if (!bdf[0]) find_xe_device();
+	if (!bdf[0]) find_drm_device();
 	snprintf(pmctl_path, sizeof pmctl_path, "/sys/bus/pci/devices/%s/power/control", bdf);
 	if (read_str(pmctl_path, pmctl_saved, sizeof pmctl_saved)) die("read %s: %s", pmctl_path, strerror(errno));
 	if (strcmp(pmctl_saved, "on")) {
@@ -499,7 +500,7 @@ int main(int argc, char **argv) {
 	if (nfans < 1 || nfans > 3) die("NFANS must be 1..3");
 
 	if (!strcmp(cmd, "rpm")) {
-		if (!bdf[0]) find_xe_device();
+		if (!bdf[0]) find_drm_device();
 		int secs = i < argc ? atoi(argv[i]) : 0;
 		char rpm[128];
 		hwmon_rpm(rpm, sizeof rpm);          /* primes the driver's delta */

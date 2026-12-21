@@ -15,10 +15,10 @@ sudo ./xe-fan rpm 60
 ```
 
 Verified on a Sparkle Arc A770 Titan OC (`8086:56a0`, subsystem `172f:3937`),
-GSC firmware DG02_1.3266, kernel 7.2.2, `xe` driver. Other DG2 boards
-(A380, A580, A750, A770; Intel Limited Edition and partner cards) should use
-the same pcode protocol but have not been tested. Reports from other cards
-are welcome as issues.
+GSC firmware DG02_1.3266, kernel 7.2.2, `xe` driver. Auto-discovery supports
+DRM devices bound to either `xe` or `i915`. Other DG2 boards should use the
+same pcode protocol but have not been tested. Reports from other cards are
+welcome as issues.
 
 ## Commands
 
@@ -34,8 +34,8 @@ are welcome as issues.
 | `dump OFF LEN`, `watch OFF LEN SECS MS` | read-only BAR0 inspection |
 | `bmg-info`, `bmg-set`, `bmg-curve`, `bmg-auto` | the Battlemage protocol of series 168027; inert on DG2, untested on Battlemage |
 
-Options: `-v` verbose, `-d BDF` to pick a card (default: the first `xe`-bound
-DRM device), `-n NFANS` for the `bmg-*` commands. Root is required.
+Options: `-v` verbose, `-d BDF` to pick a card (default: the first DRM device
+bound to `i915` or `xe`), `-n NFANS` for the `bmg-*` commands. Root is required.
 
 ## What the firmware does with the table
 
