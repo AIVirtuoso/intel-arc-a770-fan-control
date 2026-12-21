@@ -90,12 +90,6 @@
 #define FCP_INDEX(type, pt) (((uint32_t)(type) << 31) | ((uint32_t)(pt) & 0x7fffffffu))
 #define MAX_POINTS 10
 #define MAP_LEN 0x200000u
-#define SYSFS_ROOT_DEFAULT "/sys"
-#define PCI_RESOURCE_MEM 0x00000200ULL
-
-static const uint16_t dg2_device_ids[] = {
-	0x56a0, 0x56a6,
-};
 
 static const char *pcode_err(uint32_t e) {
 	switch (e) {
@@ -114,7 +108,6 @@ static const char *pcode_err(uint32_t e) {
 static char bdf[32];
 static char pmctl_path[256];
 static char pmctl_saved[16];
-static char sysfs_root[256] = SYSFS_ROOT_DEFAULT;
 static volatile uint32_t *mmio;
 static int verbose;
 
@@ -122,12 +115,6 @@ static void die(const char *fmt, ...) {
 	va_list ap; va_start(ap, fmt); vfprintf(stderr, fmt, ap); va_end(ap);
 	fputc('\n', stderr);
 	exit(1);
-}
-
-static void copy_string(char *dst, size_t n, const char *src, const char *what) {
-	size_t len = strlen(src);
-	if (len >= n) die("%s is too long", what);
-	memcpy(dst, src, len + 1);
 }
 
 static int read_str(const char *path, char *buf, size_t n) {
@@ -147,132 +134,28 @@ static int write_str(const char *path, const char *s) {
 	return r;
 }
 
-static int valid_bdf(const char *s) {
-	if (strlen(s) != 12 || s[4] != ':' || s[7] != ':' || s[10] != '.')
-		return 0;
-	for (int i = 0; i < 12; i++) {
-		if (i == 4 || i == 7 || i == 10) continue;
-		if (i == 11) {
-			if (s[i] < '0' || s[i] > '7') return 0;
-		} else if (!((s[i] >= '0' && s[i] <= '9') ||
-			     (s[i] >= 'a' && s[i] <= 'f') ||
-			     (s[i] >= 'A' && s[i] <= 'F'))) {
-			return 0;
-		}
-	}
-	return 1;
-}
-
-static int supported_device_id(const char *id) {
-	char *end;
-	unsigned long value = strtoul(id, &end, 16);
-	if (*id == 0 || *end || value > UINT16_MAX) return 0;
-	for (size_t i = 0; i < sizeof dg2_device_ids / sizeof dg2_device_ids[0]; i++)
-		if (value == dg2_device_ids[i]) return 1;
-	return 0;
-}
-
-static int read_link_name(const char *path, char *buf, size_t n) {
-	ssize_t len = readlink(path, buf, n - 1);
-	if (len < 0) return -1;
-	buf[len] = 0;
-	const char *slash = strrchr(buf, '/');
-	if (slash) memmove(buf, slash + 1, strlen(slash + 1) + 1);
-	return 0;
-}
-
-static void sysfs_path(char *out, size_t n, const char *relative) {
-	int len = snprintf(out, n, "%s/%s", sysfs_root, relative);
-	if (len < 0 || (size_t)len >= n) die("sysfs path is too long");
-}
-
-static int validate_device(const char *id, char *reason, size_t reason_len) {
-	char p[512], value[64], driver[512];
-	if (!valid_bdf(id)) {
-		snprintf(reason, reason_len, "malformed BDF");
-		return -1;
-	}
-	{
-		char relative[128];
-		snprintf(relative, sizeof relative, "bus/pci/devices/%s/vendor", id);
-		sysfs_path(p, sizeof p, relative);
-	}
-	if (read_str(p, value, sizeof value) || strcmp(value, "0x8086")) {
-		snprintf(reason, reason_len, "not an Intel PCI device");
-		return -1;
-	}
-	{
-		char relative[128];
-		snprintf(relative, sizeof relative, "bus/pci/devices/%s/device", id);
-		sysfs_path(p, sizeof p, relative);
-	}
-	if (read_str(p, value, sizeof value) || !supported_device_id(value)) {
-		snprintf(reason, reason_len, "unsupported DG2 device ID");
-		return -1;
-	}
-	{
-		char relative[128];
-		snprintf(relative, sizeof relative, "bus/pci/devices/%s/driver", id);
-		sysfs_path(p, sizeof p, relative);
-	}
-	if (read_link_name(p, driver, sizeof driver) || (strcmp(driver, "xe") && strcmp(driver, "i915"))) {
-		snprintf(reason, reason_len, "device is not bound to i915 or xe");
-		return -1;
-	}
-	{
-		char relative[128];
-		snprintf(relative, sizeof relative, "bus/pci/devices/%s/resource", id);
-		sysfs_path(p, sizeof p, relative);
-	}
-	FILE *f = fopen(p, "r");
-	unsigned long long start, end, flags;
-	if (!f || fscanf(f, "%llx %llx %llx", &start, &end, &flags) != 3) {
-		if (f) fclose(f);
-		snprintf(reason, reason_len, "cannot read BAR0 resource");
-		return -1;
-	}
-	fclose(f);
-	if (!start || end < start || !(flags & PCI_RESOURCE_MEM) ||
-	    end - start + 1 < MAP_LEN) {
-		snprintf(reason, reason_len, "BAR0 is not a readable memory BAR of at least %#x bytes", MAP_LEN);
-		return -1;
-	}
-	return 0;
-}
-
 static void find_drm_device(void) {
-	char drm_root[512];
-	sysfs_path(drm_root, sizeof drm_root, "class/drm");
-	DIR *d = opendir(drm_root);
+	DIR *d = opendir("/sys/class/drm");
 	struct dirent *e;
-	if (!d) die("opendir %s: %s", drm_root, strerror(errno));
+	if (!d) die("opendir /sys/class/drm: %s", strerror(errno));
 	while ((e = readdir(d))) {
-		char relative[512], p[512];
+		char p[512], drv[512];
 		if (strncmp(e->d_name, "card", 4) || strchr(e->d_name, '-')) continue;
-		int len = snprintf(relative, sizeof relative, "class/drm/%s/device", e->d_name);
-		if (len < 0 || (size_t)len >= sizeof relative) continue;
-		sysfs_path(p, sizeof p, relative);
+		snprintf(p, sizeof p, "/sys/class/drm/%s/device/driver", e->d_name);
+		ssize_t n = readlink(p, drv, sizeof drv - 1);
+		if (n < 0) continue;
+		drv[n] = 0;
+		const char *driver = strrchr(drv, '/') + 1;
+		if (strcmp(driver, "xe") && strcmp(driver, "i915")) continue;
+		snprintf(p, sizeof p, "/sys/class/drm/%s/device", e->d_name);
 		char *real = realpath(p, NULL);
 		if (!real) continue;
-		const char *candidate = strrchr(real, '/') + 1;
-		char reason[128];
-		if (!validate_device(candidate, reason, sizeof reason)) {
-			snprintf(bdf, sizeof bdf, "%s", candidate);
-			free(real);
-			closedir(d);
-			return;
-		}
+		snprintf(bdf, sizeof bdf, "%s", strrchr(real, '/') + 1);
 		free(real);
+		break;
 	}
 	closedir(d);
-	die("no supported i915/xe-bound DG2 DRM device found");
-}
-
-static void device_path(char *out, size_t n, const char *suffix) {
-	char relative[128];
-	int len = snprintf(relative, sizeof relative, "bus/pci/devices/%s/%s", bdf, suffix);
-	if (len < 0 || (size_t)len >= sizeof relative) die("device path is too long");
-	sysfs_path(out, n, relative);
+	if (!bdf[0]) die("no i915/xe-bound DRM device found");
 }
 
 static void restore_pm(void) {
@@ -287,11 +170,8 @@ static void on_signal(int sig) { restore_pm(); _exit(128 + sig); }
 
 static void open_device(void) {
 	char p[256];
-	char reason[128];
 	if (!bdf[0]) find_drm_device();
-	if (validate_device(bdf, reason, sizeof reason))
-		die("invalid device %s: %s", bdf, reason);
-	device_path(pmctl_path, sizeof pmctl_path, "power/control");
+	snprintf(pmctl_path, sizeof pmctl_path, "/sys/bus/pci/devices/%s/power/control", bdf);
 	if (read_str(pmctl_path, pmctl_saved, sizeof pmctl_saved)) die("read %s: %s", pmctl_path, strerror(errno));
 	if (strcmp(pmctl_saved, "on")) {
 		if (write_str(pmctl_path, "on")) die("write on > %s: %s (need root)", pmctl_path, strerror(errno));
@@ -303,15 +183,11 @@ static void open_device(void) {
 	/* give runtime resume a moment, then confirm D0 */
 	for (int i = 0; i < 100; i++) {
 		char st[32];
-		device_path(p, sizeof p, "power/runtime_status");
+		snprintf(p, sizeof p, "/sys/bus/pci/devices/%s/power/runtime_status", bdf);
 		if (!read_str(p, st, sizeof st) && !strcmp(st, "active")) break;
 		usleep(10000);
 	}
-	device_path(p, sizeof p, "power/runtime_status");
-	char runtime_status[32];
-	if (read_str(p, runtime_status, sizeof runtime_status) || strcmp(runtime_status, "active"))
-		die("device %s did not reach runtime-active D0 state", bdf);
-	device_path(p, sizeof p, "resource0");
+	snprintf(p, sizeof p, "/sys/bus/pci/devices/%s/resource0", bdf);
 	int fd = open(p, O_RDWR | O_SYNC);
 	if (fd < 0) die("open %s: %s (need root)", p, strerror(errno));
 	mmio = mmap(NULL, MAP_LEN, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
@@ -392,7 +268,7 @@ static int get_stock(int fan, int *count, uint8_t temp[], uint8_t speed[]) {
 
 static void hwmon_rpm(char *out, size_t n) {
 	char p[1024], dir[512]; out[0] = 0;
-	snprintf(dir, sizeof dir, "%s/bus/pci/devices/%s/hwmon", sysfs_root, bdf);
+	snprintf(dir, sizeof dir, "/sys/bus/pci/devices/%s/hwmon", bdf);
 	DIR *d = opendir(dir); struct dirent *e;
 	if (!d) return;
 	while ((e = readdir(d))) {
@@ -579,7 +455,7 @@ static int cmd_dg2_auto(void) {
 
 static void usage(void) {
 	fprintf(stderr,
-		"usage: xe-fan [-v] [-d BDF] [-n NFANS] [--sysfs-root PATH] COMMAND\n"
+		"usage: xe-fan [-v] [-d BDF] [-n NFANS] COMMAND\n"
 		"DG2 / Alchemist (verified on A770, this is the protocol the Windows driver uses):\n"
 		"  set PCT                    flat curve: PCT%% at every temperature (0..100)\n"
 		"  curve [raw] T:PCT,...      curve on the package temperature, linear between points,\n"
@@ -614,11 +490,8 @@ int main(int argc, char **argv) {
 	int nfans = 2, i = 1;
 	while (i < argc && argv[i][0] == '-') {
 		if (!strcmp(argv[i], "-v")) verbose = 1;
-		else if (!strcmp(argv[i], "-d") && i + 1 < argc)
-			copy_string(bdf, sizeof bdf, argv[++i], "BDF");
+		else if (!strcmp(argv[i], "-d") && i + 1 < argc) snprintf(bdf, sizeof bdf, "%s", argv[++i]);
 		else if (!strcmp(argv[i], "-n") && i + 1 < argc) nfans = atoi(argv[++i]);
-		else if (!strcmp(argv[i], "--sysfs-root") && i + 1 < argc)
-			copy_string(sysfs_root, sizeof sysfs_root, argv[++i], "sysfs root");
 		else usage();
 		i++;
 	}
@@ -627,10 +500,7 @@ int main(int argc, char **argv) {
 	if (nfans < 1 || nfans > 3) die("NFANS must be 1..3");
 
 	if (!strcmp(cmd, "rpm")) {
-		char reason[128];
 		if (!bdf[0]) find_drm_device();
-		if (validate_device(bdf, reason, sizeof reason))
-			die("invalid device %s: %s", bdf, reason);
 		int secs = i < argc ? atoi(argv[i]) : 0;
 		char rpm[128];
 		hwmon_rpm(rpm, sizeof rpm);          /* primes the driver's delta */
