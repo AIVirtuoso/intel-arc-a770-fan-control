@@ -15,10 +15,11 @@ sudo ./xe-fan rpm 60
 ```
 
 Verified on a Sparkle Arc A770 Titan OC (`8086:56a0`, subsystem `172f:3937`),
-GSC firmware DG02_1.3266, kernel 7.2.2, `xe` driver. Other DG2 boards
-(A380, A580, A750, A770; Intel Limited Edition and partner cards) should use
-the same pcode protocol but have not been tested. Reports from other cards
-are welcome as issues.
+GSC firmware DG02_1.3266, kernel 7.2.2, `xe` driver. The explicit-BDF path has also been exercised on a Sparkle Arc A310 ECO
+(`8086:56a6`, subsystem `172f:4019`) under `i915`. Auto-discovery supports the
+`xe` and `i915` drivers for the explicitly allowlisted A770 (`56a0`) and A310
+(`56a6`) PCI IDs. Reports from other cards are welcome as issues, but the tool
+will reject other PCI IDs until they are explicitly added.
 
 ## Commands
 
@@ -34,8 +35,11 @@ are welcome as issues.
 | `dump OFF LEN`, `watch OFF LEN SECS MS` | read-only BAR0 inspection |
 | `bmg-info`, `bmg-set`, `bmg-curve`, `bmg-auto` | the Battlemage protocol of series 168027; inert on DG2, untested on Battlemage |
 
-Options: `-v` verbose, `-d BDF` to pick a card (default: the first `xe`-bound
-DRM device), `-n NFANS` for the `bmg-*` commands. Root is required.
+Options: `-v` verbose, `-d BDF` to pick a card (default: the first
+allowlisted DG2 DRM device bound to `i915` or `xe`), `-n NFANS` for the
+`bmg-*` commands. Root is required. Before MMIO, the tool validates that the
+selected PCI device is an allowlisted DG2 card on an expected driver and has a
+sufficiently large memory BAR, then waits for runtime D0.
 
 ## What the firmware does with the table
 
@@ -125,6 +129,7 @@ only by a person who understands the change.
 ## Layout
 
 - `xe-fan.c`: the tool, a single C file with no dependencies beyond libc
+- `tests/`: hardware-independent discovery and validation tests
 - `nix/`: NixOS module and package
 - `experiments/`: the scripts that established the behaviour described
   above, including `fan-persist-test.sh` (`arm`, `check`, `s2idle`,
